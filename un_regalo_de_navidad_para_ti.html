@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un Regalo de Navidad para Ti, Fer 🎄</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Elegant Serif & Delicate Handwritten Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine: '#580D1C',
+            crimson: '#8B142B',
+            pine: '#263D32',
+            cream: '#F5EBDD',
+            gold: '#C9A66B',
+            goldLight: '#E8D3A2',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       CORE VARIABLES & BASE STYLES
+       ========================================= */
+    :root {
+      --wine: #580D1C;
+      --crimson: #8B142B;
+      --pine: #263D32;
+      --cream: #F5EBDD;
+      --gold: #C9A66B;
+      --gold-light: #E8D3A2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--wine);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Subtle vintage paper grain overlay */
+    .paper-texture {
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(rgba(201, 166, 107, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(88, 13, 28, 0.04) 1px, transparent 0),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(245, 235, 221, 0.9) 50%, rgba(232, 217, 194, 0.85) 100%);
+      background-size: 24px 24px, 16px 16px, 100% 100%;
+      background-position: 0 0, 8px 8px, 0 0;
+    }
+
+    /* Deckled / torn vintage paper edge effect */
+    .deckled-paper {
+      position: relative;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 0 40px rgba(201, 166, 107, 0.22);
+      border-radius: 6px;
+    }
+    .deckled-paper::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 2px dashed rgba(245, 235, 221, 0.65);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       SNOW CANVAS & AMBIENT FAIRY LIGHTS
+       ========================================= */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Twinkling fairy lights */
+    .fairy-wire {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); filter: drop-shadow(0 0 4px #F7D88B); }
+      50% { opacity: 1; transform: scale(1.15); filter: drop-shadow(0 0 12px #FFE6A3); }
+    }
+
+    .bulb {
+      animation: twinkle 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .bulb:nth-child(odd) { animation-duration: 3.4s; animation-delay: 0.6s; }
+    .bulb:nth-child(3n) { animation-duration: 2.3s; animation-delay: 1.2s; }
+
+    /* =========================================
+       CHAPTER / SECTION TRANSITIONS
+       ========================================= */
+    .story-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+    .story-section.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .story-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       LUXURY GOLD CTA BUTTONS
+       ========================================= */
+    .btn-luxury {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2.2rem;
+      background: linear-gradient(135deg, #C9A66B 0%, #E8D3A2 50%, #B89151 100%);
+      color: #3D0812;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 245, 225, 0.6);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 18px rgba(201, 166, 107, 0.35);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .btn-luxury::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.6s ease;
+    }
+    .btn-luxury:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 28px rgba(232, 211, 162, 0.6);
+    }
+    .btn-luxury:hover::after {
+      left: 140%;
+    }
+    .btn-luxury:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* =========================================
+       SECTION 1: 3D HEIRLOOM ENVELOPE
+       ========================================= */
+    .envelope-stage {
+      perspective: 1200px;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope-stage.zooming {
+      transform: scale(1.12) translateY(-10px);
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 310px;
+      height: 205px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+    }
+    @media (min-width: 640px) {
+      .envelope-wrapper {
+        width: 380px;
+        height: 245px;
+      }
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #7A1025, #5C0B1B);
+      border-radius: 10px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(201, 166, 107, 0.15);
+      border: 1px solid rgba(201, 166, 107, 0.35);
+    }
+
+    /* Peeking letter inside envelope */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 16px;
+      height: 175px;
+      background: var(--cream);
+      border-radius: 6px;
+      border: 1px solid rgba(201, 166, 107, 0.5);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 22px;
+      color: var(--wine);
+    }
+    .envelope-wrapper.open .envelope-letter-peek {
+      transform: translateY(-88px);
+      box-shadow: 0 10px 30px rgba(232, 211, 162, 0.45);
+    }
+
+    /* Front pockets of envelope */
+    .envelope-front-left,
+    .envelope-front-right,
+    .envelope-front-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 10px;
+    }
+    .envelope-front-left {
+      background: linear-gradient(135deg, #8B142B 0%, #6E0E21 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+    .envelope-front-right {
+      background: linear-gradient(225deg, #8B142B 0%, #6E0E21 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+    .envelope-front-bottom {
+      background: linear-gradient(0deg, #7A1024 0%, #991831 100%);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+      border-bottom: 1px solid rgba(201, 166, 107, 0.35);
+    }
+
+    /* Top flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #9E1A34 0%, #7D1126 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      z-index: 4;
+      transition: transform 0.85s cubic-bezier(0.34, 1.2, 0.64, 1) 0.25s, z-index 0s linear 0.45s;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Gold Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F1DCA8 0%, #C9A66B 48%, #8F6D34 100%);
+      box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.45),
+        inset 0 2px 5px rgba(255, 255, 255, 0.5),
+        inset 0 -3px 6px rgba(80, 55, 18, 0.6);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 244, 214, 0.55);
+    }
+    .envelope-wrapper.seal-broken .wax-seal {
+      transform: translate(-50%, -44%) scale(1.35) rotate(18deg);
+      opacity: 0;
+    }
+
+    /* Sparkle particles on seal break & hug */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: sparkleBurst 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sparkleBurst {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(180deg); opacity: 0; }
+    }
+
+    /* =========================================
+       SECTION 3: VINYL RECORD PLAYER
+       ========================================= */
+    .vinyl-disc {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #111 0%, #111 32%, transparent 32.5%),
+        repeating-radial-gradient(circle at center, #181818 0px, #181818 2px, #242424 3px, #141414 4px);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.65),
+        inset 0 0 12px rgba(255, 255, 255, 0.12);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+    @media (min-width: 640px) {
+      .vinyl-disc {
+        width: 280px;
+        height: 280px;
+      }
+    }
+    .vinyl-disc.spinning {
+      animation-play-state: running;
+    }
+    .vinyl-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 40deg,
+        rgba(255, 255, 255, 0.14) 0deg,
+        transparent 45deg,
+        transparent 160deg,
+        rgba(255, 255, 255, 0.12) 200deg,
+        transparent 250deg,
+        transparent 360deg
+      );
+      pointer-events: none;
+    }
+    .vinyl-label {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #A31A35, #580D1C);
+      border: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.4);
+    }
+    .vinyl-spindle {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #E8D3A2;
+      border: 2px solid #3D0812;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Tonearm */
+    .tonearm {
+      position: absolute;
+      top: -10px;
+      right: -18px;
+      width: 90px;
+      height: 160px;
+      transform-origin: 70px 22px;
+      transform: rotate(-28deg);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+      pointer-events: none;
+    }
+    .tonearm.engaged {
+      transform: rotate(6deg);
+    }
+
+    /* =========================================
+       SECTION 4: CIRCULAR TORN-PAPER FRAME
+       ========================================= */
+    .torn-circle-frame {
+      position: relative;
+      padding: 14px;
+      background: var(--cream);
+      border-radius: 51% 49% 48% 52% / 49% 52% 48% 51%;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.45),
+        0 0 0 4px rgba(245, 235, 221, 0.35);
+      filter: url(#torn-edge);
+    }
+
+    /* =========================================
+       SECTION 6: POLAROID SCRAPBOOK
+       ========================================= */
+    .polaroid-card {
+      background: #FBF7F0;
+      padding: 10px 10px 32px 10px;
+      border-radius: 4px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, z-index 0s;
+      opacity: 0;
+      transform: translateY(30px) scale(0.92) rotate(var(--rot, 0deg));
+    }
+    .polaroid-card.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(var(--rot, 0deg));
+    }
+    .polaroid-card:hover {
+      transform: translateY(-8px) scale(1.06) rotate(0deg) !important;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65), 0 0 20px rgba(201, 166, 107, 0.35);
+      z-index: 25;
+    }
+
+    /* Christmas Tree Collage Formation */
+    .tree-collage-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .tree-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.15rem;
+      position: relative;
+      z-index: 5;
+      width: 100%;
+    }
+    @media (min-width: 768px) {
+      .tree-row {
+        flex-wrap: nowrap;
+        gap: 1.35rem;
+      }
+    }
+    .tree-garland-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Video Play Overlay & Badge */
+    .video-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(88, 13, 28, 0.25) 0%, rgba(0, 0, 0, 0.38) 100%);
+      transition: background 0.3s ease;
+    }
+    .polaroid-card:hover .video-play-overlay {
+      background: radial-gradient(circle, rgba(88, 13, 28, 0.15) 0%, rgba(0, 0, 0, 0.2) 100%);
+    }
+    .video-play-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(139, 20, 43, 0.92), rgba(88, 13, 28, 0.95));
+      border: 2px solid #E8D3A2;
+      color: #F5EBDD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 14px rgba(201, 166, 107, 0.45);
+      transition: transform 0.3s ease;
+    }
+    .polaroid-card:hover .video-play-btn {
+      transform: scale(1.12);
+    }
+    .video-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(88, 13, 28, 0.88);
+      color: #E8D3A2;
+      border: 1px solid rgba(201, 166, 107, 0.7);
+      font-family: 'Playfair Display', serif;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      z-index: 4;
+    }
+
+    /* Washi tape strips */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(var(--tape-rot, -3deg));
+      width: 78px;
+      height: 22px;
+      opacity: 0.85;
+      z-index: 5;
+      pointer-events: none;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    }
+    .tape-gold {
+      background: repeating-linear-gradient(45deg, rgba(201, 166, 107, 0.85), rgba(201, 166, 107, 0.85) 6px, rgba(232, 211, 162, 0.9) 6px, rgba(232, 211, 162, 0.9) 12px);
+    }
+    .tape-crimson {
+      background: rgba(139, 20, 43, 0.78);
+    }
+    .tape-pine {
+      background: rgba(38, 61, 50, 0.82);
+    }
+
+    /* Typewriter golden cursor */
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: var(--gold);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blinkCursor 0.85s infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Floating hearts for final hug */
+    @keyframes floatUpHeart {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-220px) scale(1.25); opacity: 0; }
+    }
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 65;
+      animation: floatUpHeart 2.4s ease-out forwards;
+    }
+
+    /* Tree star glow */
+    @keyframes starPulse {
+      0%, 100% { filter: drop-shadow(0 0 8px #F7D88B); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 20px #FFE8A3); transform: scale(1.1); }
+    }
+    .tree-star {
+      transform-origin: 150px 38px;
+      animation: starPulse 2.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="selection:bg-gold selection:text-wine">
+
+  <!-- Hidden SVG Filter for Organic Torn/Deckled Paper Edges -->
+  <svg width="0" height="0" class="absolute">
+    <defs>
+      <filter id="torn-edge">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Continuous Falling Snow Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Subtle Top Chapter Progress Indicator (8 Golden Stars) -->
+  <nav aria-label="Capítulos de la historia" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 sm:gap-3.5 px-4 py-2 rounded-full bg-black/30 backdrop-blur-md border border-gold/30 shadow-lg">
+    <button onclick="goToSection(1)" class="chapter-dot p-1 transition-all duration-300 text-gold hover:scale-125" title="1. Feliz Navidad" aria-label="Capítulo 1">
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    </button>
+    <button onclick="goToSection(2)" class="chapter-dot p-1 transition-all duration-300 text-cream/35 hover:text-gold/80 hover:scale-125" title="2. Una Carta de Navidad" aria-label="Capítulo 2">
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    </button>
+    <button onclick="goToSection(3)" class="chapter-dot p-1 transition-all duration-300 text-cream/35 hover:text-gold/80 hover:scale-125" title="3. Nuestra Canción" aria-label="Capítulo 3">
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    </button>
+    <button onclick="goToSection(4)" class="chapter-dot p-1 transition-all duration-300 text-cream/35 hover:text-gold/80 hover:scale-125" title="4. Nuestra Historia" aria-label="Capítulo 4">
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    </button>
+    <button onclick="goToSection(5)" class="chapter-dot p-1 transition-all duration-300 text-cream/35 hover:text-gold/80 hover:scale-125" title="5. Desde Mi Corazón" aria-label="Capítulo 5">
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    </button>
+    <button onclick="goToSection(6)" class="chapter-dot p-1 transition-all duration-300 text-cream/35 hover:text-gold/80 hover:scale-125" title="6. Nuestros Recuerdos" aria-label="Capítulo 6">
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    </button>
+    <button onclick="goToSection(7)" class="chapter-dot p-1 transition-all duration-300 text-cream/35 hover:text-gold/80 hover:scale-125" title="7. Sorpresa Especial" aria-label="Capítulo 7">
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    </button>
+    <button onclick="goToSection(8)" class="chapter-dot p-1 transition-all duration-300 text-cream/35 hover:text-gold/80 hover:scale-125" title="8. Feliz Navidad" aria-label="Capítulo 8">
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+    </button>
+  </nav>
+
+  <!-- Botón flotante para la música navideña de fondo -->
+  <button
+    id="bg-music-btn"
+    onclick="toggleBgMusic()"
+    title="Activar o silenciar música navideña de fondo"
+    aria-label="Música navideña de fondo"
+    class="fixed top-4 right-3 sm:right-5 z-50 flex items-center gap-2 px-3 py-2 rounded-full bg-black/35 hover:bg-crimson/80 backdrop-blur-md border border-gold/40 text-goldLight text-xs font-display tracking-wider shadow-lg transition-all duration-300"
+  >
+    <span id="bg-music-icon" class="text-sm">🔇</span>
+    <span id="bg-music-label" class="hidden sm:inline">Música</span>
+  </button>
+
+  <!-- =====================================================================
+       SECTION 1: MERRY CHRISTMAS, MY FRIEND
+       ===================================================================== -->
+  <section id="section-1" class="story-section active visible bg-wine px-4 py-20 overflow-hidden">
+    <!-- Top Warm Fairy Lights SVG -->
+    <div class="fairy-wire">
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none" class="w-full h-full">
+        <path d="M0,10 Q150,55 300,15 T600,20 T900,15 T1200,12" fill="none" stroke="#C9A66B" stroke-width="1.5" opacity="0.55" />
+        <circle class="bulb" cx="90" cy="27" r="4.5" fill="#FFE6A3" />
+        <circle class="bulb" cx="195" cy="34" r="5" fill="#FFD36E" />
+        <circle class="bulb" cx="300" cy="18" r="4.5" fill="#FFF0C2" />
+        <circle class="bulb" cx="420" cy="32" r="5" fill="#FFE6A3" />
+        <circle class="bulb" cx="530" cy="28" r="4.5" fill="#FFD36E" />
+        <circle class="bulb" cx="650" cy="30" r="5" fill="#FFF0C2" />
+        <circle class="bulb" cx="770" cy="33" r="4.5" fill="#FFE6A3" />
+        <circle class="bulb" cx="890" cy="18" r="5" fill="#FFD36E" />
+        <circle class="bulb" cx="1010" cy="31" r="4.5" fill="#FFF0C2" />
+        <circle class="bulb" cx="1120" cy="24" r="5" fill="#FFE6A3" />
+      </svg>
+    </div>
+
+    <div class="max-w-2xl w-full text-center relative z-10 flex flex-col items-center">
+      <!-- Golden Star Accent -->
+      <div class="text-gold text-xl tracking-[0.4em] mb-2 opacity-90">✦ ✧ ✦</div>
+
+      <h1 class="font-script text-5xl sm:text-7xl text-goldLight drop-shadow-md leading-tight mb-2">
+        Feliz Navidad, Fer Bomnita
+      </h1>
+      <p class="font-serif italic text-lg sm:text-2xl text-cream/90 tracking-wide mb-10">
+        Una pequeña sorpresa navideña solo para ti
+      </p>
+
+      <!-- Centerpiece: Framed Christmas Envelope -->
+      <div id="envelope-stage" class="envelope-stage relative my-4">
+        <!-- Decorative Pine Branches & Berries Behind Envelope -->
+        <svg class="absolute -left-12 -top-10 w-36 h-36 pointer-events-none opacity-90" viewBox="0 0 120 120">
+          <path d="M105,105 Q60,75 20,25" stroke="#263D32" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M85,88 L55,92 M75,78 L42,74 M65,68 L30,56 M50,55 L22,38 M80,82 L88,55 M65,68 L70,40 M48,52 L50,25" stroke="#345646" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="52" cy="70" r="4.5" fill="#C41E3A"/>
+          <circle cx="62" cy="78" r="4" fill="#8B142B"/>
+          <circle cx="44" cy="78" r="3.5" fill="#C41E3A"/>
+          <path d="M26,45 L28,50 L33,50 L29,53 L30,58 L26,55 L22,58 L23,53 L19,50 L24,50 Z" fill="#E8D3A2"/>
+        </svg>
+
+        <svg class="absolute -right-12 -bottom-10 w-36 h-36 pointer-events-none opacity-90 rotate-180" viewBox="0 0 120 120">
+          <path d="M105,105 Q60,75 20,25" stroke="#263D32" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M85,88 L55,92 M75,78 L42,74 M65,68 L30,56 M50,55 L22,38 M80,82 L88,55 M65,68 L70,40 M48,52 L50,25" stroke="#345646" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="52" cy="70" r="4.5" fill="#C41E3A"/>
+          <circle cx="62" cy="78" r="4" fill="#8B142B"/>
+          <path d="M26,45 L28,50 L33,50 L29,53 L30,58 L26,55 L22,58 L23,53 L19,50 L24,50 Z" fill="#E8D3A2"/>
+        </svg>
+
+        <!-- 3D Envelope -->
+        <div id="hero-envelope" class="envelope-wrapper">
+          <div class="envelope-back"></div>
+
+          <!-- Peeking Cream Letter -->
+          <div class="envelope-letter-peek">
+            <span class="font-script text-2xl text-crimson">Para ti</span>
+            <div class="w-16 h-[1px] bg-gold/60 my-1"></div>
+            <span class="font-serif italic text-xs text-wine/75">Con todo mi cariño esta Navidad</span>
+          </div>
+
+          <!-- Front Folds -->
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-front-bottom"></div>
+
+          <!-- Top Flap -->
+          <div class="envelope-flap"></div>
+
+          <!-- Embossed Gold Wax Seal -->
+          <div id="wax-seal" class="wax-seal">
+            <svg class="w-7 h-7 text-wine/85" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.4 5.2L20 8l-4.1 4 1 5.6L12 14.9 7.1 17.6l1-5.6L4 8l5.6-.8L12 2z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="mt-12">
+        <button id="open-gift-btn" onclick="openEnvelopeSequence()" class="btn-luxury text-base sm:text-lg">
+          <span>Abre tu regalo de Navidad</span>
+          <span class="text-lg">✦</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: A CHRISTMAS LETTER FOR YOU
+       ===================================================================== -->
+  <section id="section-2" class="story-section bg-gradient-to-b from-wine via-[#45111D] to-pine px-4 py-20">
+    <div class="max-w-2xl w-full flex flex-col items-center relative">
+      <!-- Decorative Pine & Gold Header -->
+      <div class="flex items-center gap-3 text-gold mb-4">
+        <span class="h-[1px] w-12 bg-gold/50"></span>
+        <span class="text-sm uppercase tracking-[0.25em] font-display">Capítulo I</span>
+        <span class="h-[1px] w-12 bg-gold/50"></span>
+      </div>
+
+      <!-- Vintage Cream Letter Emerging from Open Envelope Base -->
+      <div class="w-full relative mt-2">
+        <!-- Letter Paper -->
+        <div class="paper-texture deckled-paper relative z-10 px-6 sm:px-12 py-10 sm:py-12 text-wine">
+          <!-- Gold Filigree Corner Accents -->
+          <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-gold/70 rounded-tl-sm"></div>
+          <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-gold/70 rounded-tr-sm"></div>
+          <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-gold/70 rounded-bl-sm"></div>
+          <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-gold/70 rounded-br-sm"></div>
+
+          <h2 class="font-script text-4xl sm:text-5xl text-crimson text-center mb-6">
+            Una carta de Navidad para ti, Fer, Fer, Fer. ♡
+          </h2>
+
+          <!-- Progressive Typewriter Text Container -->
+          <div id="letter-1-body" class="font-serif text-lg sm:text-xl leading-relaxed text-[#3B1018] min-h-[210px] space-y-4"></div>
+
+          <!-- Reveal Full Letter Toggle -->
+          <div class="mt-6 flex justify-end">
+            <button id="reveal-letter-1-btn" onclick="skipTypewriter(1)" class="text-xs uppercase tracking-widest text-crimson/70 hover:text-crimson underline underline-offset-4 transition">
+              Mostrar carta completa
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtle Open Envelope Lip Underneath -->
+        <div class="h-10 mx-4 -mt-3 rounded-b-xl bg-gradient-to-b from-crimson to-wine border-x border-b border-gold/40 shadow-2xl relative z-0"></div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="mt-10 flex items-center gap-4">
+        <button onclick="goToSection(3)" class="btn-luxury">
+          <span>Continuar nuestra historia</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: OUR FAVORITE CHRISTMAS MOMENT (VINYL + SPOTIFY)
+       ===================================================================== -->
+  <section id="section-3" class="story-section bg-pine px-4 py-20 overflow-hidden">
+    <!-- Top Fairy Lights -->
+    <div class="fairy-wire">
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none" class="w-full h-full">
+        <path d="M0,15 Q200,50 400,15 T800,18 T1200,14" fill="none" stroke="#C9A66B" stroke-width="1.5" opacity="0.5" />
+        <circle class="bulb" cx="120" cy="30" r="4.5" fill="#FFE6A3" />
+        <circle class="bulb" cx="280" cy="32" r="5" fill="#FFD36E" />
+        <circle class="bulb" cx="460" cy="24" r="4.5" fill="#FFF0C2" />
+        <circle class="bulb" cx="640" cy="35" r="5" fill="#FFE6A3" />
+        <circle class="bulb" cx="840" cy="25" r="4.5" fill="#FFD36E" />
+        <circle class="bulb" cx="1040" cy="32" r="5" fill="#FFF0C2" />
+      </svg>
+    </div>
+
+    <div class="max-w-3xl w-full flex flex-col items-center text-center relative z-10">
+      <div class="flex items-center gap-3 text-gold mb-3">
+        <span class="h-[1px] w-10 bg-gold/50"></span>
+        <span class="text-sm uppercase tracking-[0.25em] font-display">Capítulo II</span>
+        <span class="h-[1px] w-10 bg-gold/50"></span>
+      </div>
+
+      <h2 class="font-script text-5xl sm:text-6xl text-goldLight mb-2">
+        Una canción que me recuerda a nosotras
+      </h2>
+      <p class="font-serif italic text-cream/85 text-lg mb-8">
+        Dale play, deja girar el vinilo y escucha nuestra canción ♫
+      </p>
+
+      <!-- Vinyl Turntable Composition -->
+      <div class="relative flex flex-col items-center justify-center my-4">
+        <!-- Decorative White Winter Flowers & Mini Pine Trees -->
+        <svg class="hidden sm:block absolute -left-28 bottom-2 w-24 h-28 opacity-85" viewBox="0 0 100 120">
+          <polygon points="50,10 20,65 80,65" fill="#1C3027" stroke="#C9A66B" stroke-width="1"/>
+          <polygon points="50,35 15,95 85,95" fill="#182A22" stroke="#C9A66B" stroke-width="1"/>
+          <rect x="44" y="95" width="12" height="18" fill="#5C3A21"/>
+          <circle cx="50" cy="10" r="4" fill="#E8D3A2"/>
+        </svg>
+        <svg class="hidden sm:block absolute -right-28 bottom-2 w-24 h-28 opacity-85" viewBox="0 0 100 120">
+          <circle cx="50" cy="60" r="14" fill="#F5EBDD" opacity="0.95"/>
+          <circle cx="38" cy="48" r="10" fill="#F5EBDD" opacity="0.9"/>
+          <circle cx="62" cy="48" r="10" fill="#F5EBDD" opacity="0.9"/>
+          <circle cx="38" cy="72" r="10" fill="#F5EBDD" opacity="0.9"/>
+          <circle cx="62" cy="72" r="10" fill="#F5EBDD" opacity="0.9"/>
+          <circle cx="50" cy="60" r="7" fill="#C9A66B"/>
+        </svg>
+
+        <!-- Vinyl + Tonearm Wrapper -->
+        <div class="relative p-4 rounded-full bg-black/25 border border-gold/25 shadow-2xl">
+          <div id="vinyl-disc" class="vinyl-disc">
+            <div class="vinyl-sheen"></div>
+            <div class="vinyl-label">
+              <span class="font-display text-[10px] uppercase tracking-widest text-goldLight">BTS</span>
+              <span class="font-script text-xl text-cream leading-none my-0.5">Friends</span>
+              <span class="text-[8px] uppercase tracking-wider text-gold/80">Ed. Navideña</span>
+            </div>
+            <div class="vinyl-spindle"></div>
+          </div>
+
+          <!-- Metallic Tonearm -->
+          <svg id="tonearm" class="tonearm" viewBox="0 0 90 160">
+            <circle cx="70" cy="22" r="14" fill="#C9A66B" stroke="#580D1C" stroke-width="2"/>
+            <circle cx="70" cy="22" r="5" fill="#3D0812"/>
+            <path d="M70,22 L52,115 L35,138" stroke="#E8D3A2" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="24" y="132" width="16" height="22" rx="3" transform="rotate(32 32 143)" fill="#8B142B" stroke="#C9A66B" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <!-- Vinyl Play/Pause Toggle -->
+        <button id="vinyl-toggle-btn" onclick="toggleVinyl()" class="mt-6 inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-crimson/90 hover:bg-crimson text-cream border border-gold/50 shadow-lg transition">
+          <span id="vinyl-btn-icon">▶</span>
+          <span id="vinyl-btn-text" class="font-display text-sm tracking-wider uppercase">Girar el vinilo</span>
+        </button>
+      </div>
+
+      <!-- ===============================================================
+           REPRODUCTOR OFICIAL DE SPOTIFY — "Friends" de BTS
+           NOTA: Para cambiar o actualizar la canción, solo reemplaza
+           el <iframe> de abajo por tu código Embed de Spotify.
+           =============================================================== -->
+      <div class="w-full max-w-3xl mt-8 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+        <!-- Reproductor de Spotify -->
+        <div class="md:col-span-7 p-3.5 rounded-2xl bg-black/30 border border-gold/35 shadow-xl backdrop-blur-sm flex flex-col justify-center">
+          <p class="text-xs uppercase tracking-[0.2em] text-goldLight mb-2 font-display">
+            Escuchando en Spotify
+          </p>
+          <!-- START SPOTIFY EMBED CODE -->
+          <div id="spotify-embed-container" class="w-full min-h-[152px] rounded-xl overflow-hidden flex items-center justify-center bg-black/20">
+            <p class="font-serif italic text-xs text-cream/70">Cargando reproductor de Spotify...</p>
+          </div>
+          <!-- END SPOTIFY EMBED CODE -->
+        </div>
+
+        <!-- Tarjeta con la frase de la canción -->
+        <div class="md:col-span-5 p-6 rounded-2xl bg-gradient-to-br from-wine/85 via-[#4A0B18]/90 to-black/45 border border-gold/45 shadow-xl backdrop-blur-sm flex flex-col items-center justify-center relative overflow-hidden">
+          <!-- Detalles dorados en esquinas -->
+          <span class="absolute top-2.5 left-3 text-gold/70 text-sm">✦</span>
+          <span class="absolute bottom-2.5 right-3 text-gold/70 text-sm">✦</span>
+
+          <span class="font-display text-[11px] uppercase tracking-[0.25em] text-goldLight/90 mb-3">
+            Nuestra frase 💜
+          </span>
+
+          <blockquote class="font-serif italic text-xl sm:text-2xl text-cream leading-relaxed text-center">
+            “언젠가 이 함성 멎을 때 stay (ayy), hey (ayy), you are my soulmate”
+          </blockquote>
+
+          <div class="w-12 h-[1px] bg-gold/50 my-3.5"></div>
+
+          <p class="font-serif text-xs uppercase tracking-[0.2em] text-goldLight/85">
+            — Friends, BTS
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <button onclick="goToSection(4)" class="btn-luxury">
+          <span>Descubrir nuestra historia</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: OUR LITTLE CHRISTMAS STORY
+       ===================================================================== -->
+  <section id="section-4" class="story-section bg-gradient-to-b from-pine via-[#3A1622] to-wine px-4 py-20 overflow-hidden">
+    <!-- Top Fairy Lights -->
+    <div class="fairy-wire">
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none" class="w-full h-full">
+        <path d="M0,16 Q180,48 360,18 T720,20 T1080,15 T1200,18" fill="none" stroke="#C9A66B" stroke-width="1.5" opacity="0.5" />
+        <circle class="bulb" cx="140" cy="30" r="4.5" fill="#FFE6A3" />
+        <circle class="bulb" cx="340" cy="24" r="5" fill="#FFD36E" />
+        <circle class="bulb" cx="560" cy="34" r="4.5" fill="#FFF0C2" />
+        <circle class="bulb" cx="780" cy="26" r="5" fill="#FFE6A3" />
+        <circle class="bulb" cx="1000" cy="30" r="4.5" fill="#FFD36E" />
+      </svg>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto relative z-10">
+      <div class="flex items-center justify-center gap-3 text-gold mb-8">
+        <span class="h-[1px] w-10 bg-gold/50"></span>
+        <span class="text-sm uppercase tracking-[0.25em] font-display">Capítulo III</span>
+        <span class="h-[1px] w-10 bg-gold/50"></span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left: Circular Torn-Paper Photo Frame with Holiday Accents -->
+        <div class="lg:col-span-5 flex flex-col items-center relative">
+          <!-- Decorative Pine Branch -->
+          <svg class="absolute -top-8 -left-4 w-28 h-28 pointer-events-none opacity-90" viewBox="0 0 120 120">
+            <path d="M105,105 Q60,75 20,25" stroke="#263D32" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M85,88 L55,92 M75,78 L42,74 M65,68 L30,56 M50,55 L22,38 M80,82 L88,55 M65,68 L70,40" stroke="#345646" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="52" cy="70" r="4.5" fill="#C41E3A"/>
+            <circle cx="62" cy="78" r="4" fill="#8B142B"/>
+          </svg>
+
+          <!-- Circular Torn-Paper Frame -->
+          <!-- NOTA: Reemplaza `src` con una foto especial de ustedes dos (ej. "fotos/nosotras.jpg") -->
+          <div class="torn-circle-frame w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+            <img
+              src="https://images.unsplash.com/photo-1511268011861-691ed210aae8?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/500x500/580D1C/F5EBDD?text=Nosotras+Dos+%E2%99%A1'"
+              alt="Nuestra foto favorita juntas"
+              class="w-full h-full object-cover rounded-full shadow-inner"
+            />
+          </div>
+
+          <!-- Small Decorative Mini Polaroid Accent -->
+          <div class="mt-4 flex items-center gap-3">
+            <span class="text-goldLight text-lg">✦</span>
+            <p class="font-hand text-2xl text-goldLight">Desde tercer año hasta siempre ♡</p>
+            <span class="text-goldLight text-lg">✦</span>
+          </div>
+        </div>
+
+        <!-- Right: Story Text Card -->
+        <div class="lg:col-span-7">
+          <div class="bg-black/25 backdrop-blur-sm border border-gold/35 rounded-2xl p-6 sm:p-9 shadow-2xl text-left">
+            <h2 class="font-script text-4xl sm:text-5xl text-goldLight mb-5 text-center lg:text-left">
+              ¿Recuerdas nuestra historia?
+            </h2>
+
+            <div class="font-serif text-lg sm:text-xl leading-relaxed text-cream/95 space-y-4">
+              <p>Bueno, ¿recuerdas cómo empezó nuestra amistad? Aunque creo que ya lo mencioné en la primera cartita, pero bueno, no importa, XD.</p>
+              <p>¿Te acuerdas de que empezamos a hablar así, de la nada, en tercer año? Y quién iba a pensar que terminaríamos volviéndonos tan unidas. De verdad, nunca se me habría pasado por la cabeza que aquella conversación terminaría convirtiéndose en una amistad tan bonita y especial.</p>
+              <p>Siento que hemos conectado muchísimo y que, poco a poco, hemos construido algo muy lindo. Hemos tenido tantas charlas, tantas risas, tantos chistes internos y, sobre todo, tantas funas. JAJAJA. Creo que hemos acumulado un montón de historias que, por más simples que parezcan, se han convertido en recuerdos bastante importantes para nosotras.</p>
+              <p>Y es que, al final, son esos pequeños momentos los que hacen que una amistad sea especial. Esas conversaciones que parecen no tener fin, las ocurrencias que solo nosotras entendemos y todas esas cosas que, cuando las recordemos, seguramente nos sacarán una sonrisa.</p>
+              <p>No importa cuánto tiempo pase ni cuántas estaciones cambien, de verdad espero que sigas formando parte de cada capítulo de mi vida. Eres una persona muy especial para mí y me alegra muchísimo que la vida nos haya permitido coincidir y construir esta amistad.</p>
+              <p>Y ya, ya está. Creo que me estoy poniendo demasiado cursi. JAJAJA. Ya sé, ya sé, muy yo. Pero bueno, de vez en cuando también hay que decir estas cositas. XD ♡</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 text-center">
+        <button onclick="goToSection(5)" class="btn-luxury">
+          <span>Leer la carta desde mi corazón</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 5: A LETTER FROM MY HEART
+       ===================================================================== -->
+  <section id="section-5" class="story-section bg-gradient-to-b from-pine via-[#1E3329] to-wine px-4 py-20">
+    <div class="max-w-3xl w-full flex flex-col items-center relative">
+      <div class="flex items-center gap-3 text-gold mb-4">
+        <span class="h-[1px] w-12 bg-gold/50"></span>
+        <span class="text-sm uppercase tracking-[0.25em] font-display">Capítulo IV</span>
+        <span class="h-[1px] w-12 bg-gold/50"></span>
+      </div>
+
+      <!-- Large Vintage Cream Letter -->
+      <div class="paper-texture deckled-paper w-full relative z-10 px-6 sm:px-14 py-10 sm:py-14 text-wine">
+        <!-- Gold Corner Filigree -->
+        <div class="absolute top-3 left-3 w-9 h-9 border-t-2 border-l-2 border-gold/75 rounded-tl-sm"></div>
+        <div class="absolute top-3 right-3 w-9 h-9 border-t-2 border-r-2 border-gold/75 rounded-tr-sm"></div>
+        <div class="absolute bottom-3 left-3 w-9 h-9 border-b-2 border-l-2 border-gold/75 rounded-bl-sm"></div>
+        <div class="absolute bottom-3 right-3 w-9 h-9 border-b-2 border-r-2 border-gold/75 rounded-br-sm"></div>
+
+        <!-- Subtle Holiday Star Header -->
+        <div class="text-center text-gold text-sm tracking-[0.35em] mb-2">✦ 🎄 ✦</div>
+
+        <h2 class="font-script text-4xl sm:text-5xl text-crimson text-center mb-7">
+          Querida Fer... ♡
+        </h2>
+
+        <!-- Progressive Typewriter Text Container -->
+        <div id="letter-2-body" class="font-serif text-lg sm:text-xl leading-relaxed text-[#3B1018] min-h-[240px] space-y-4"></div>
+
+        <!-- Signature & Reveal Full Letter Toggle -->
+        <div class="mt-8 pt-4 border-t border-gold/35 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="font-script text-3xl text-crimson">
+            Feliz Navidad 🤍
+          </p>
+          <button id="reveal-letter-2-btn" onclick="skipTypewriter(2)" class="text-xs uppercase tracking-widest text-crimson/70 hover:text-crimson underline underline-offset-4 transition">
+            Mostrar carta completa
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <button onclick="goToSection(6)" class="btn-luxury">
+          <span>Abrir nuestros recuerdos navideños</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 6: OUR CHRISTMAS MEMORIES (TREE COLLAGE + PHOTOS & VIDEOS)
+       ===================================================================== -->
+  <section id="section-6" class="story-section bg-wine px-4 py-20 overflow-hidden">
+    <!-- Top Fairy Lights -->
+    <div class="fairy-wire">
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none" class="w-full h-full">
+        <path d="M0,12 Q150,52 300,15 T600,22 T900,14 T1200,18" fill="none" stroke="#C9A66B" stroke-width="1.5" opacity="0.55" />
+        <circle class="bulb" cx="100" cy="28" r="4.5" fill="#FFE6A3" />
+        <circle class="bulb" cx="250" cy="30" r="5" fill="#FFD36E" />
+        <circle class="bulb" cx="450" cy="32" r="4.5" fill="#FFF0C2" />
+        <circle class="bulb" cx="650" cy="28" r="5" fill="#FFE6A3" />
+        <circle class="bulb" cx="850" cy="26" r="4.5" fill="#FFD36E" />
+        <circle class="bulb" cx="1080" cy="30" r="5" fill="#FFF0C2" />
+      </svg>
+    </div>
+
+    <div class="max-w-6xl w-full mx-auto text-center relative z-10">
+      <div class="flex items-center justify-center gap-3 text-gold mb-2">
+        <span class="h-[1px] w-10 bg-gold/50"></span>
+        <span class="text-sm uppercase tracking-[0.25em] font-display">Capítulo V</span>
+        <span class="h-[1px] w-10 bg-gold/50"></span>
+      </div>
+
+      <h2 class="font-script text-5xl sm:text-6xl text-goldLight mb-2">
+        Una pequeña colección de nuestros recuerdos
+      </h2>
+      <p class="font-serif italic text-cream/85 text-lg mb-8">
+        Haz clic en cualquier Polaroid o video para abrir nuestro árbol navideño de recuerdos ✨
+      </p>
+
+      <!-- Christmas Tree Formation Collage -->
+      <!-- NOTA: Edita tus fotos y videos en el arreglo `memoriesData` dentro de la etiqueta <script> -->
+      <div class="tree-collage-wrapper py-4">
+        <!-- Glowing Golden Star Topper -->
+        <div class="relative z-10 mb-5 flex flex-col items-center">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_22px_rgba(255,230,163,0.85)] animate-pulse" viewBox="0 0 100 100">
+            <polygon points="50,6 61,35 92,35 67,54 76,84 50,66 24,84 33,54 8,35 39,35" fill="#FFE6A3" stroke="#C9A66B" stroke-width="2.5"/>
+            <circle cx="50" cy="48" r="8" fill="#FFF8E1" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <!-- Subtle Pine Silhouette & Draping Fairy-Light Garlands Behind Rows -->
+        <div class="relative w-full flex flex-col items-center">
+          <svg class="tree-garland-svg hidden md:block" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <!-- Soft pine tree glow -->
+            <polygon points="500,10 120,980 880,980" fill="#263D32" opacity="0.24" />
+            <!-- Golden fairy-light garland swags -->
+            <path d="M390,180 Q500,250 610,180" fill="none" stroke="#C9A66B" stroke-width="2" stroke-dasharray="4 6" opacity="0.55" />
+            <path d="M290,420 Q500,510 710,420" fill="none" stroke="#C9A66B" stroke-width="2" stroke-dasharray="4 6" opacity="0.55" />
+            <path d="M180,680 Q500,780 820,680" fill="none" stroke="#C9A66B" stroke-width="2" stroke-dasharray="4 6" opacity="0.55" />
+            <!-- Twinkling garland bulbs -->
+            <circle class="bulb" cx="445" cy="212" r="4" fill="#FFE6A3" />
+            <circle class="bulb" cx="555" cy="212" r="4" fill="#FFD36E" />
+            <circle class="bulb" cx="380" cy="458" r="4.5" fill="#FFF0C2" />
+            <circle class="bulb" cx="500" cy="466" r="4.5" fill="#FFE6A3" />
+            <circle class="bulb" cx="620" cy="458" r="4.5" fill="#FFD36E" />
+            <circle class="bulb" cx="280" cy="720" r="5" fill="#FFE6A3" />
+            <circle class="bulb" cx="430" cy="734" r="5" fill="#FFD36E" />
+            <circle class="bulb" cx="570" cy="734" r="5" fill="#FFF0C2" />
+            <circle class="bulb" cx="720" cy="720" r="5" fill="#FFE6A3" />
+          </svg>
+
+          <!-- Dynamic Pyramid Rows (1 - 2 - 3 - 4) -->
+          <div id="scrapbook-tree" class="w-full flex flex-col items-center gap-7 sm:gap-9 relative z-10">
+            <!-- Rendered by buildScrapbook() -->
+          </div>
+        </div>
+
+        <!-- Decorative Tree Trunk & Gifts Base -->
+        <div class="relative z-10 mt-6 flex flex-col items-center">
+          <svg class="w-64 sm:w-80 h-28 drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]" viewBox="0 0 320 110">
+            <!-- Pine sprigs under bottom row -->
+            <path d="M90,18 Q160,34 230,18" stroke="#263D32" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M110,12 Q160,26 210,12" stroke="#345646" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <!-- Wooden Trunk with Gold Trim -->
+            <rect x="135" y="14" width="50" height="78" rx="6" fill="#4E2D18" stroke="#C9A66B" stroke-width="2"/>
+            <line x1="152" y1="20" x2="152" y2="86" stroke="#3B2010" stroke-width="2" opacity="0.6"/>
+            <line x1="168" y1="24" x2="168" y2="84" stroke="#6B3F23" stroke-width="1.5" opacity="0.5"/>
+            <!-- Left Gift Box (Crimson & Gold) -->
+            <rect x="52" y="48" width="56" height="44" rx="4" fill="#8B142B" stroke="#C9A66B" stroke-width="1.8"/>
+            <line x1="80" y1="48" x2="80" y2="92" stroke="#E8D3A2" stroke-width="4"/>
+            <line x1="52" y1="70" x2="108" y2="70" stroke="#E8D3A2" stroke-width="4"/>
+            <path d="M80,48 C70,34 58,42 74,48 C90,42 90,34 80,48" fill="none" stroke="#E8D3A2" stroke-width="2.5"/>
+            <!-- Right Gift Box (Pine & Gold) -->
+            <rect x="206" y="54" width="52" height="38" rx="4" fill="#263D32" stroke="#C9A66B" stroke-width="1.8"/>
+            <line x1="232" y1="54" x2="232" y2="92" stroke="#C9A66B" stroke-width="4"/>
+            <line x1="206" y1="73" x2="258" y2="73" stroke="#C9A66B" stroke-width="4"/>
+            <path d="M232,54 C222,42 214,48 228,54 C242,48 242,42 232,54" fill="none" stroke="#C9A66B" stroke-width="2.5"/>
+            <!-- Mini Gold Gift Box -->
+            <rect x="262" y="68" width="30" height="24" rx="3" fill="#C9A66B" stroke="#F5EBDD" stroke-width="1.4"/>
+            <line x1="277" y1="68" x2="277" y2="92" stroke="#8B142B" stroke-width="2.5"/>
+            <line x1="262" y1="80" x2="292" y2="80" stroke="#8B142B" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <button onclick="goToSection(7)" class="btn-luxury">
+          <span>Una sorpresa especial para ti</span>
+          <span>💜</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 7: SPECIAL SURPRISE (9:16 VERTICAL VIDEO + PHOTO WITH TAEHYUNG)
+       ===================================================================== -->
+  <section id="section-7" class="story-section bg-gradient-to-b from-pine via-[#1D3228] to-wine px-4 py-20 overflow-hidden">
+    <!-- Top Fairy Lights -->
+    <div class="fairy-wire">
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none" class="w-full h-full">
+        <path d="M0,14 Q180,52 360,16 T720,20 T1080,14 T1200,18" fill="none" stroke="#C9A66B" stroke-width="1.5" opacity="0.55" />
+        <circle class="bulb" cx="110" cy="30" r="4.5" fill="#FFE6A3" />
+        <circle class="bulb" cx="290" cy="32" r="5" fill="#FFD36E" />
+        <circle class="bulb" cx="500" cy="24" r="4.5" fill="#FFF0C2" />
+        <circle class="bulb" cx="700" cy="30" r="5" fill="#FFE6A3" />
+        <circle class="bulb" cx="920" cy="26" r="4.5" fill="#FFD36E" />
+        <circle class="bulb" cx="1100" cy="28" r="5" fill="#FFF0C2" />
+      </svg>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto text-center relative z-10">
+      <div class="flex items-center justify-center gap-3 text-gold mb-2">
+        <span class="h-[1px] w-10 bg-gold/50"></span>
+        <span class="text-sm uppercase tracking-[0.25em] font-display">Capítulo VI</span>
+        <span class="h-[1px] w-10 bg-gold/50"></span>
+      </div>
+
+      <h2 class="font-script text-5xl sm:text-6xl text-goldLight mb-2">
+        Un pequeño deseo navideño hecho realidad
+      </h2>
+      <p class="font-serif italic text-cream/85 text-lg mb-10">
+        Porque toda mejor amiga merece un momento navideño con su persona favorita 💜✨
+      </p>
+
+      <!-- Side-by-Side Composition: 9:16 Vertical Video + Photo with Taehyung -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 items-center justify-items-center">
+        <!-- LEFT: Vertical 9:16 Video Card -->
+        <div class="w-full max-w-[300px] sm:max-w-[320px] flex flex-col items-center">
+          <div class="relative w-full p-2.5 rounded-2xl bg-black/35 border border-gold/45 shadow-[0_20px_50px_rgba(0,0,0,0.55)] backdrop-blur-sm">
+            <!-- Corner Gold Accents -->
+            <span class="absolute -top-3 -left-3 text-gold text-xl animate-pulse">✦</span>
+            <span class="absolute -bottom-3 -right-3 text-goldLight text-xl animate-pulse">✧</span>
+
+            <!-- True 9:16 Aspect Ratio Video Container -->
+            <!-- NOTA: Reemplaza `src` con tu video vertical 9:16 (ej. "videos/sorpresa.mp4") y `poster` con una portada opcional -->
+            <div class="relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-black shadow-inner">
+              <video
+                id="vertical-surprise-video"
+                src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                poster="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=600&q=80"
+                controls
+                playsinline
+                class="w-full h-full object-cover"
+              ></video>
+            </div>
+          </div>
+
+          <p class="font-hand text-2xl text-goldLight mt-4">
+            Dale play a tu sorpresa 🎬✨
+          </p>
+        </div>
+
+        <!-- RIGHT: Framed Polaroid of Best Friend & Taehyung (V of BTS) -->
+        <div class="w-full max-w-[340px] sm:max-w-[370px] flex flex-col items-center">
+          <div class="relative w-full bg-[#FBF7F0] p-3.5 sm:p-4 pb-8 rounded-md shadow-[0_22px_50px_rgba(0,0,0,0.55)] border border-gold/40 rotate-1 hover:rotate-0 transition-transform duration-500">
+            <!-- Decorative Gold Washi Tape -->
+            <div class="washi-tape tape-gold" style="--tape-rot: -2deg;"></div>
+
+            <!-- Tiny Holiday Ribbon Badge -->
+            <div class="absolute -top-3 -right-3 px-3 py-1 rounded-full bg-crimson border border-gold text-goldLight text-[11px] font-display tracking-widest uppercase shadow-md">
+              Edición Bias 💜
+            </div>
+
+            <!-- Photo Frame -->
+            <!-- NOTA: Reemplaza `src` con la foto de tu amiga junto a Taehyung (ej. "fotos/amiga_taehyung.jpg") -->
+            <div class="w-full aspect-[4/5] overflow-hidden rounded-sm bg-wine/10 shadow-inner">
+              <img
+                src="https://placehold.co/600x750/580D1C/F5EBDD?text=Tu+Amiga+%26+Taehyung+%F0%9F%92%9C"
+                onerror="this.src='https://placehold.co/600x750/580D1C/F5EBDD?text=Tu+Amiga+%26+Taehyung+%F0%9F%92%9C'"
+                alt="Mi mejor amiga con Taehyung de BTS"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Handwritten Polaroid Caption -->
+            <div class="mt-4 text-center text-wine">
+              <p class="font-hand text-3xl text-wine leading-tight">
+                Tú y Taehyung 💜
+              </p>
+              <p class="font-serif italic text-sm text-crimson/80 mt-1">
+                Magia navideña con tu bias por siempre 🎄✨
+              </p>
+            </div>
+          </div>
+
+          <!-- Sweet Note Box -->
+          <div class="mt-5 px-5 py-3 rounded-xl bg-black/25 border border-gold/25 backdrop-blur-sm text-cream/90 font-serif italic text-base sm:text-lg">
+            “¡Borahae y Feliz Navidad! No podía hacer un regalo para ti sin incluir a tu persona favorita.” 💜
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <button onclick="goToSection(8)" class="btn-luxury">
+          <span>Un último deseo navideño</span>
+          <span>🎄</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 8: FINAL CLOSING
+       ===================================================================== -->
+  <section id="section-8" class="story-section bg-gradient-to-b from-wine via-[#3A1420] to-pine px-4 py-20 overflow-hidden">
+    <div class="max-w-2xl w-full mx-auto text-center relative z-10 flex flex-col items-center">
+      <!-- Illuminated SVG Christmas Tree -->
+      <div class="mb-6">
+        <svg class="w-56 h-64 sm:w-64 sm:h-72 drop-shadow-[0_18px_35px_rgba(0,0,0,0.5)]" viewBox="0 0 300 340">
+          <!-- Glowing Top Star -->
+          <g class="tree-star">
+            <polygon points="150,12 158,31 178,31 162,43 168,62 150,50 132,62 138,43 122,31 142,31" fill="#FFE6A3" stroke="#C9A66B" stroke-width="2"/>
+          </g>
+          <!-- Tree Tiers -->
+          <polygon points="150,50 95,135 205,135" fill="#263D32" stroke="#C9A66B" stroke-width="1.5"/>
+          <polygon points="150,105 72,205 228,205" fill="#1F352B" stroke="#C9A66B" stroke-width="1.5"/>
+          <polygon points="150,165 48,278 252,278" fill="#192C23" stroke="#C9A66B" stroke-width="1.5"/>
+          <!-- Trunk -->
+          <rect x="132" y="278" width="36" height="44" rx="4" fill="#4E2D18" stroke="#C9A66B" stroke-width="1.5"/>
+          <!-- Golden Garland Curves -->
+          <path d="M112,115 Q150,135 188,115" fill="none" stroke="#E8D3A2" stroke-width="2" stroke-dasharray="4 4" opacity="0.8"/>
+          <path d="M88,185 Q150,212 212,185" fill="none" stroke="#E8D3A2" stroke-width="2" stroke-dasharray="4 4" opacity="0.8"/>
+          <path d="M68,255 Q150,285 232,255" fill="none" stroke="#E8D3A2" stroke-width="2" stroke-dasharray="4 4" opacity="0.8"/>
+          <!-- Twinkling Ornaments & Warm Lights -->
+          <circle class="bulb" cx="150" cy="95" r="5" fill="#FFE6A3"/>
+          <circle class="bulb" cx="126" cy="122" r="5.5" fill="#C41E3A"/>
+          <circle class="bulb" cx="174" cy="120" r="5" fill="#FFD36E"/>
+          <circle class="bulb" cx="115" cy="168" r="5" fill="#FFF0C2"/>
+          <circle class="bulb" cx="152" cy="176" r="6" fill="#C41E3A"/>
+          <circle class="bulb" cx="188" cy="168" r="5" fill="#FFE6A3"/>
+          <circle class="bulb" cx="95" cy="235" r="6" fill="#FFD36E"/>
+          <circle class="bulb" cx="135" cy="246" r="5.5" fill="#FFF0C2"/>
+          <circle class="bulb" cx="172" cy="240" r="6" fill="#C41E3A"/>
+          <circle class="bulb" cx="208" cy="234" r="5.5" fill="#FFE6A3"/>
+          <circle class="bulb" cx="118" cy="268" r="5" fill="#C41E3A"/>
+          <circle class="bulb" cx="186" cy="268" r="5" fill="#FFD36E"/>
+        </svg>
+      </div>
+
+      <h2 class="font-script text-5xl sm:text-6xl text-goldLight mb-5">
+        ¡Feliz Navidad!
+      </h2>
+
+      <!-- Final Closing Message -->
+      <div class="bg-black/25 backdrop-blur-sm border border-gold/30 rounded-2xl p-6 sm:p-8 shadow-2xl mb-8">
+        <p class="font-serif text-xl sm:text-2xl leading-relaxed text-cream">
+          "¡Feliz Navidad! Gracias por ser parte de mi vida. Espero que sigamos creando hermosos recuerdos juntas. Eres uno de mis regalos favoritos."
+        </p>
+      </div>
+
+      <!-- Final Interactive Hug Button -->
+      <button id="hug-btn" onclick="triggerWarmHug()" class="btn-luxury text-lg">
+        <span>Un abrazo para ti</span>
+        <span>🤍</span>
+      </button>
+
+      <!-- Warm Hug Keepsake Message (Revealed on Click) -->
+      <div id="hug-keepsake" class="hidden mt-8 p-6 rounded-2xl bg-cream/95 text-wine border-2 border-gold shadow-2xl max-w-md w-full animate-fade-in">
+        <p class="font-script text-4xl text-crimson mb-2">¡Te mando el abrazo más grande!</p>
+        <p class="font-serif italic text-lg text-wine/90 mb-5">
+          Envuelto en cariño, risas y gratitud infinita por tenerte como mi mejor amiga. ¡Feliz Navidad! 🎄✨
+        </p>
+        <button onclick="replayStory()" class="text-xs uppercase tracking-[0.2em] font-display text-crimson hover:text-wine underline underline-offset-4 transition">
+          ↺ Volver a ver nuestra historia navideña
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL FOR PHOTOS & VIDEOS (SECTION 6)
+       ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="if(event.target === this) closeLightbox()">
+    <div class="relative max-w-2xl w-full bg-[#FBF7F0] p-3 sm:p-5 pb-6 rounded-lg shadow-2xl border-2 border-gold/60 flex flex-col items-center">
+      <!-- Close Button -->
+      <button onclick="closeLightbox()" aria-label="Cerrar ventana" class="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-crimson text-cream border border-gold shadow-lg flex items-center justify-center hover:scale-110 transition">
+        ✕
+      </button>
+
+      <!-- Prev / Next Navigation -->
+      <button onclick="navigateLightbox(-1)" aria-label="Recuerdo anterior" class="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-crimson text-goldLight border border-gold/50 flex items-center justify-center transition z-20">
+        ‹
+      </button>
+      <button onclick="navigateLightbox(1)" aria-label="Siguiente recuerdo" class="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-crimson text-goldLight border border-gold/50 flex items-center justify-center transition z-20">
+        ›
+      </button>
+
+      <!-- Media Container (Photo or Video) -->
+      <div class="w-full max-h-[65vh] overflow-hidden rounded bg-black flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="Recuerdo ampliado" class="max-h-[65vh] w-auto object-contain hidden" />
+        <video id="lightbox-video" controls playsinline class="max-h-[65vh] w-full object-contain hidden"></video>
+      </div>
+
+      <!-- Caption & Date -->
+      <div class="mt-4 text-center">
+        <p id="lightbox-caption" class="font-hand text-3xl text-wine leading-tight"></p>
+        <p id="lightbox-date" class="font-serif italic text-sm text-crimson/80 mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE STORY SCRIPT
+       ===================================================================== -->
+  <script>
+    /* -----------------------------------------
+       1. CONTENIDO DE LAS CARTAS Y RECUERDOS
+       ----------------------------------------- */
+    const letter1Paragraphs = [
+      "Fer, Fer, Fer:",
+      "Hoy es Navidad, un día bastante especial, y cada vez falta menos para despedir este año. Por eso, quería regalarte este pequeño detalle que nace directamente de mi corazón. Sé que no hemos podido darnos un pequeño presente, pero quería que tuvieras algo más que un regalo físico: un recordatorio de lo importante y especial que eres para mí.",
+      "Gracias por cada risa compartida, por cada momento feliz, por aquellos días no tan buenos y por todas esas veces en las que, de una u otra manera, estuviste a mi lado. Me alegra muchísimo haber coincidido contigo y, sobre todo, haber tenido la oportunidad de conectar un poquito más.",
+      "A veces pienso en qué bonita casualidad fue empezar a conocernos realmente recién en tercer año de universidad, cuando en primero y segundo prácticamente ni siquiera nos hablábamos. Y mira ahora, quién diría que terminaríamos compartiendo tantos momentos y construyendo una amistad tan bonita. Supongo que algunas personas llegan a nuestra vida cuando menos lo esperamos, y qué bonito que haya sido así contigo.",
+      "Espero que esta Navidad te regale muchísima calidez, tranquilidad y alegría. Que la pases rodeada de tus seres queridos, de todas esas personas que te quieren y que hacen tus días más bonitos. Deseo de corazón que recibas toda la felicidad que mereces y que el año que viene venga cargado de experiencias lindas, sueños cumplidos y muchísimos motivos para sonreír.",
+      "Gracias por ser parte de este añito y por convertirte en una bonita casualidad dentro de mi vida universitaria.",
+      "¡Feliz Navidad, Fer, Fer, Fer! Nunca olvides lo mucho que te aprecio. ♡"
+    ];
+
+    const letter2Paragraphs = [
+      "Creo que, de por sí, las palabras nunca van a ser suficientes para expresar lo agradecida que estoy de haber tenido tu amistad durante este año. Si hay algo que puedo decirte es que me alegra muchísimo haberte conocido y haber podido compartir tantos momentos contigo.",
+      "En cada experiencia, en cada conversación y en cada uno de esos días que hemos compartido, he podido darme cuenta de la bonita persona que eres. Eres alguien bastante linda, grata y con una forma muy especial de hacer que los momentos se vuelvan recuerdos que vale la pena conservar.",
+      "Gracias por escucharme, por estar ahí, por celebrar incluso las pequeñas cosas que vamos logrando y por permitirme compartir contigo tantas experiencias. De verdad, compartir una Navidad más y poder dedicarte estas palabritas es algo bastante especial para mí.",
+      "Y, bueno, sin importar hacia dónde nos lleve la vida, espero de corazón que nuestra amistad siga creciendo y que podamos seguir coincidiendo durante muchísimos años más. Que todavía nos queden un montón de historias por contar, risas por compartir, chistes por hacer y, obviamente, muchas más funas. JAJAJA.",
+      "Te deseo siempre cosas bonitas, Fer. Espero que nunca te falten motivos para sonreír y personas que te recuerden lo valiosa que eres.",
+      "Gracias por formar parte de este añito y, sobre todo, por permitirme formar parte del tuyo. Te quiero mucho, Fer. ¡Feliz Navidad! ♡"
+    ];
+
+    /* =========================================================================
+       RECUERDOS DEL ÁRBOL NAVIDEÑO (10 espacios: 3 videos y 7 fotos en filas 1-2-3-4)
+       NOTA: Reemplaza `src` con las rutas de tus 7 fotos y 3 videos reales
+       (por ejemplo: "fotos/foto1.jpg" o "videos/video1.mp4").
+       Usa `type: "image"` para fotos o `type: "video"` para videos.
+       ========================================================================= */
+    const memoriesData = [
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=600&q=80",
+        caption: "Nuestra estrella navideña ✨",
+        date: "Diciembre",
+        rot: "-2deg",
+        tape: "tape-gold",
+        tapeRot: "-3deg"
+      },
+      {
+        type: "video",
+        src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        poster: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=600&q=80",
+        caption: "Risas que no caben en una foto 🎬",
+        date: "Momento favorito",
+        rot: "-4deg",
+        tape: "tape-crimson",
+        tapeRot: "4deg"
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1511268011861-691ed210aae8?auto=format&fit=crop&w=600&q=80",
+        caption: "Charlas eternas y cafecito ☕",
+        date: "Tercer año",
+        rot: "3deg",
+        tape: "tape-pine",
+        tapeRot: "-2deg"
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=600&q=80",
+        caption: "Chistes internos y mil funas 😂",
+        date: "Inolvidable",
+        rot: "-3deg",
+        tape: "tape-gold",
+        tapeRot: "3deg"
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=600&q=80",
+        caption: "Luces bonitas, pero tú más ✨",
+        date: "Navidad juntas",
+        rot: "2deg",
+        tape: "tape-crimson",
+        tapeRot: "-4deg"
+      },
+      {
+        type: "video",
+        src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        poster: "https://images.unsplash.com/photo-1544273677-c433136021d4?auto=format&fit=crop&w=600&q=80",
+        caption: "Otro recuerdo en movimiento 🎥",
+        date: "Pura alegría",
+        rot: "4deg",
+        tape: "tape-pine",
+        tapeRot: "2deg"
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=600&q=80",
+        caption: "Regalitos del corazón 🎁",
+        date: "Diciembre",
+        rot: "-3deg",
+        tape: "tape-pine",
+        tapeRot: "-2deg"
+      },
+      {
+        type: "video",
+        src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        poster: "https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=600&q=80",
+        caption: "Casualidades que se quedan 🎬",
+        date: "Vida universitaria",
+        rot: "2deg",
+        tape: "tape-gold",
+        tapeRot: "3deg"
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1545622783-b3e021430fee?auto=format&fit=crop&w=600&q=80",
+        caption: "Por mil historias más juntas 🎄",
+        date: "Siempre",
+        rot: "-2deg",
+        tape: "tape-crimson",
+        tapeRot: "-3deg"
+      },
+      {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=600&q=80",
+        caption: "Mi mejor regalo de este año ✨",
+        date: "¡Feliz Navidad!",
+        rot: "3deg",
+        tape: "tape-gold",
+        tapeRot: "2deg"
+      }
+    ];
+
+    /* -----------------------------------------
+       2. ESTADO GLOBAL DE LA HISTORIA
+       ----------------------------------------- */
+    let currentSection = 1;
+    let envelopeOpened = false;
+    let isVinylPlaying = false;
+    let currentLightboxIndex = 0;
+
+    // Estado de Spotify IFrame API
+    let spotifyController = null;
+    let spotifyReady = false;
+    const SPOTIFY_TRACK_URI = 'spotify:track:5RjUtRlDonw3TBgGGMLC5b';
+
+    // Estado de la música navideña sutil de fondo (Caja de música)
+    let bgAudioCtx = null;
+    let bgMasterGain = null;
+    let bgMusicPlaying = false;
+    let bgMusicUserEnabled = true;
+    let bgMusicPausedByMedia = false;
+    let bgMelodyTimer = null;
+    let bgNoteIndex = 0;
+
+    const typewriterState = {
+      1: { started: false, finished: false, timer: null },
+      2: { started: false, finished: false, timer: null }
+    };
+
+    /* -----------------------------------------
+       2B. MÚSICA DE FONDO SUTIL (CAJA DE MÚSICA NAVIDEÑA)
+       Melodía alegre de "We Wish You a Merry Christmas" con Web Audio API
+       ----------------------------------------- */
+    const christmasBgMelody = [
+      // [frecuencia principal Hz, duración en ms, frecuencia acompañamiento Hz (opcional)]
+      // "We wish you a Merry Christmas..."
+      [392.00, 360, null],
+      [523.25, 360, 130.81], [523.25, 180, null], [587.33, 180, null], [523.25, 180, null], [493.88, 180, null],
+      [440.00, 360, 174.61], [440.00, 360, null], [440.00, 360, null],
+      [587.33, 360, 146.83], [587.33, 180, null], [659.25, 180, null], [587.33, 180, null], [523.25, 180, null],
+      [493.88, 360, 196.00], [392.00, 360, null], [392.00, 360, null],
+      [659.25, 360, 164.81], [659.25, 180, null], [698.46, 180, null], [659.25, 180, null], [587.33, 180, null],
+      [523.25, 360, 220.00], [440.00, 360, null], [392.00, 180, null], [392.00, 180, null],
+      [440.00, 360, 174.61], [587.33, 360, 196.00], [493.88, 360, null],
+      [523.25, 720, 130.81],
+      // "Good tidings we bring to you and your kin..."
+      [392.00, 360, null],
+      [523.25, 360, 130.81], [523.25, 360, null], [523.25, 360, null],
+      [493.88, 720, 196.00], [493.88, 360, null],
+      [523.25, 360, 174.61], [493.88, 360, null], [440.00, 360, null],
+      [392.00, 720, 196.00], [587.33, 360, null],
+      [659.25, 360, 130.81], [587.33, 360, null], [523.25, 360, null],
+      [783.99, 360, 196.00], [392.00, 360, null], [392.00, 180, null], [392.00, 180, null],
+      [440.00, 360, 174.61], [587.33, 360, 196.00], [493.88, 360, null],
+      [523.25, 1080, 130.81]
+    ];
+
+    function ensureBgAudioContext() {
+      try {
+        if (!bgAudioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return false;
+          bgAudioCtx = new AudioContextClass();
+          bgMasterGain = bgAudioCtx.createGain();
+          bgMasterGain.gain.setValueAtTime(0.0001, bgAudioCtx.currentTime);
+          bgMasterGain.connect(bgAudioCtx.destination);
+        }
+        if (bgAudioCtx.state === 'suspended') {
+          bgAudioCtx.resume();
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function playMusicBoxNote(freq, durationMs, harmonyFreq) {
+      if (!bgAudioCtx || !bgMasterGain || !bgMusicPlaying) return;
+      const now = bgAudioCtx.currentTime;
+      const durSec = Math.max(0.32, durationMs / 1000);
+
+      // Tono principal cálido y chispeante tipo caja de música
+      const osc = bgAudioCtx.createOscillator();
+      const overtone = bgAudioCtx.createOscillator();
+      const noteGain = bgAudioCtx.createGain();
+      const overtoneGain = bgAudioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      overtone.type = 'triangle';
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.linearRampToValueAtTime(0.42, now + 0.02);
+      noteGain.gain.exponentialRampToValueAtTime(0.0008, now + durSec + 0.55);
+
+      overtoneGain.gain.setValueAtTime(0.0001, now);
+      overtoneGain.gain.linearRampToValueAtTime(0.08, now + 0.015);
+      overtoneGain.gain.exponentialRampToValueAtTime(0.0005, now + durSec * 0.6);
+
+      osc.connect(noteGain);
+      overtone.connect(overtoneGain);
+      overtoneGain.connect(noteGain);
+      noteGain.connect(bgMasterGain);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + durSec + 0.65);
+      overtone.stop(now + durSec + 0.45);
+
+      // Acorde suave de acompañamiento en graves
+      if (harmonyFreq) {
+        const padOsc = bgAudioCtx.createOscillator();
+        const padGain = bgAudioCtx.createGain();
+        padOsc.type = 'sine';
+        padOsc.frequency.setValueAtTime(harmonyFreq, now);
+        padGain.gain.setValueAtTime(0.0001, now);
+        padGain.gain.linearRampToValueAtTime(0.16, now + 0.08);
+        padGain.gain.exponentialRampToValueAtTime(0.0008, now + durSec + 0.9);
+        padOsc.connect(padGain);
+        padGain.connect(bgMasterGain);
+        padOsc.start(now);
+        padOsc.stop(now + durSec + 1.0);
+      }
+    }
+
+    function scheduleNextBgNote() {
+      if (!bgMusicPlaying) return;
+      const [freq, dur, harmony] = christmasBgMelody[bgNoteIndex];
+      playMusicBoxNote(freq, dur, harmony);
+      bgNoteIndex = (bgNoteIndex + 1) % christmasBgMelody.length;
+      bgMelodyTimer = setTimeout(scheduleNextBgNote, dur);
+    }
+
+    function startBgMusic() {
+      if (bgMusicPlaying) return;
+      if (!ensureBgAudioContext()) return;
+      bgMusicPlaying = true;
+      bgMusicPausedByMedia = false;
+
+      const now = bgAudioCtx.currentTime;
+      bgMasterGain.gain.cancelScheduledValues(now);
+      bgMasterGain.gain.setValueAtTime(Math.max(0.0001, bgMasterGain.gain.value), now);
+      // Volumen muy sutil y relajante (0.14)
+      bgMasterGain.gain.linearRampToValueAtTime(0.14, now + 1.2);
+
+      updateBgMusicUI();
+      scheduleNextBgNote();
+    }
+
+    function stopBgMusic(isMediaPause = false) {
+      if (bgMelodyTimer) {
+        clearTimeout(bgMelodyTimer);
+        bgMelodyTimer = null;
+      }
+      bgMusicPlaying = false;
+      if (isMediaPause) {
+        bgMusicPausedByMedia = true;
+      }
+      if (bgAudioCtx && bgMasterGain) {
+        const now = bgAudioCtx.currentTime;
+        bgMasterGain.gain.cancelScheduledValues(now);
+        bgMasterGain.gain.setValueAtTime(Math.max(0.0001, bgMasterGain.gain.value), now);
+        bgMasterGain.gain.linearRampToValueAtTime(0.0001, now + 0.5);
+      }
+      updateBgMusicUI();
+    }
+
+    function toggleBgMusic() {
+      if (bgMusicPlaying) {
+        bgMusicUserEnabled = false;
+        bgMusicPausedByMedia = false;
+        stopBgMusic(false);
+      } else {
+        bgMusicUserEnabled = true;
+        // Si Spotify está sonando, pausarlo suavemente para no mezclar canciones
+        if (isVinylPlaying && spotifyController) {
+          try { spotifyController.pause(); } catch (e) {}
+          setVinylVisualState(false);
+        }
+        startBgMusic();
+      }
+    }
+
+    function pauseBgMusicForMedia() {
+      if (bgMusicPlaying) {
+        stopBgMusic(true);
+      }
+    }
+
+    function resumeBgMusicAfterMedia() {
+      if (bgMusicUserEnabled && bgMusicPausedByMedia && !isVinylPlaying) {
+        startBgMusic();
+      }
+    }
+
+    function updateBgMusicUI() {
+      const icon = document.getElementById('bg-music-icon');
+      const label = document.getElementById('bg-music-label');
+      const btn = document.getElementById('bg-music-btn');
+      if (icon) icon.textContent = bgMusicPlaying ? '🎵' : '🔇';
+      if (label) label.textContent = bgMusicPlaying ? 'Música activa' : 'Música';
+      if (btn) {
+        btn.classList.toggle('border-gold', bgMusicPlaying);
+        btn.classList.toggle('bg-crimson/70', bgMusicPlaying);
+      }
+    }
+
+    /* -----------------------------------------
+       3. NAVEGACIÓN ENTRE CAPÍTULOS
+       ----------------------------------------- */
+    function goToSection(targetNum) {
+      if (targetNum < 1 || targetNum > 8) return;
+
+      // Pausar el vinilo / Spotify al salir de la Sección 3 y reanudar música de fondo si estaba activa
+      if (currentSection === 3 && targetNum !== 3 && isVinylPlaying) {
+        if (spotifyController) {
+          try { spotifyController.pause(); } catch (e) {}
+        }
+        setVinylVisualState(false);
+        resumeBgMusicAfterMedia();
+      }
+
+      // Pausar el video vertical de la Sección 7 al salir de ella
+      if (currentSection === 7 && targetNum !== 7) {
+        const verticalVideo = document.getElementById('vertical-surprise-video');
+        if (verticalVideo && !verticalVideo.paused) {
+          verticalVideo.pause();
+        }
+        resumeBgMusicAfterMedia();
+      }
+
+      const prevEl = document.getElementById(`section-${currentSection}`);
+      const nextEl = document.getElementById(`section-${targetNum}`);
+      if (!nextEl) return;
+
+      if (prevEl && currentSection !== targetNum) {
+        prevEl.classList.remove('visible');
+        setTimeout(() => {
+          prevEl.classList.remove('active');
+          activateSection(nextEl, targetNum);
+        }, 380);
+      } else {
+        activateSection(nextEl, targetNum);
+      }
+    }
+
+    function activateSection(nextEl, targetNum) {
+      currentSection = targetNum;
+      nextEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          nextEl.classList.add('visible');
+        });
+      });
+
+      updateProgressDots(targetNum);
+
+      // Disparar animaciones específicas de cada capítulo
+      if (targetNum === 2 && !typewriterState[1].started) {
+        startTypewriter(1, letter1Paragraphs, 'letter-1-body', 'reveal-letter-1-btn');
+      }
+      if (targetNum === 5 && !typewriterState[2].started) {
+        startTypewriter(2, letter2Paragraphs, 'letter-2-body', 'reveal-letter-2-btn');
+      }
+      if (targetNum === 6) {
+        revealPolaroidsSequentially();
+      }
+    }
+
+    function updateProgressDots(activeNum) {
+      const dots = document.querySelectorAll('.chapter-dot');
+      dots.forEach((dot, idx) => {
+        const step = idx + 1;
+        if (step === activeNum) {
+          dot.classList.remove('text-cream/35');
+          dot.classList.add('text-gold', 'scale-125');
+        } else if (step < activeNum) {
+          dot.classList.remove('text-cream/35', 'scale-125');
+          dot.classList.add('text-gold/75');
+        } else {
+          dot.classList.remove('text-gold', 'text-gold/75', 'scale-125');
+          dot.classList.add('text-cream/35');
+        }
+      });
+    }
+
+    /* -----------------------------------------
+       4. SECCIÓN 1: ANIMACIÓN DEL SOBRE 3D
+       ----------------------------------------- */
+    function openEnvelopeSequence() {
+      // Iniciar la música navideña sutil en el primer clic de la historia
+      if (bgMusicUserEnabled && !bgMusicPlaying) {
+        startBgMusic();
+      }
+
+      if (envelopeOpened) {
+        goToSection(2);
+        return;
+      }
+      envelopeOpened = true;
+
+      const stage = document.getElementById('envelope-stage');
+      const envelope = document.getElementById('hero-envelope');
+      const seal = document.getElementById('wax-seal');
+      const btn = document.getElementById('open-gift-btn');
+
+      if (btn) {
+        btn.disabled = true;
+        btn.style.opacity = '0.75';
+      }
+
+      // 1. Acercar el sobre
+      if (stage) stage.classList.add('zooming');
+
+      // 2. Romper el sello de cera con destellos dorados
+      setTimeout(() => {
+        if (envelope) envelope.classList.add('seal-broken');
+        if (seal) {
+          const rect = seal.getBoundingClientRect();
+          spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+        }
+      }, 350);
+
+      // 3. Abrir la solapa y asomar la carta
+      setTimeout(() => {
+        if (envelope) envelope.classList.add('open');
+      }, 650);
+
+      // 4. Transición hacia la Sección 2
+      setTimeout(() => {
+        goToSection(2);
+        if (btn) {
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        }
+      }, 2150);
+    }
+
+    function spawnSparkles(x, y, count = 18) {
+      const symbols = ['✦', '✧', '✨', '★'];
+      const colors = ['#FFE6A3', '#E8D3A2', '#C9A66B', '#FFF8E1'];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle-particle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.fontSize = `${12 + Math.random() * 14}px`;
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 55 + Math.random() * 95;
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+      }
+    }
+
+    /* -----------------------------------------
+       5. EFECTO MÁQUINA DE ESCRIBIR (CARTAS 1 Y 2)
+       ----------------------------------------- */
+    function startTypewriter(id, paragraphs, containerId, revealBtnId) {
+      const container = document.getElementById(containerId);
+      const revealBtn = document.getElementById(revealBtnId);
+      if (!container) return;
+
+      const state = typewriterState[id];
+      if (!state || state.started) return;
+
+      state.started = true;
+      state.finished = false;
+      container.innerHTML = '';
+
+      let pIndex = 0;
+      let charIndex = 0;
+      let currentP = document.createElement('p');
+      container.appendChild(currentP);
+
+      const cursor = document.createElement('span');
+      cursor.className = 'typing-cursor';
+      currentP.appendChild(cursor);
+
+      function typeNextChar() {
+        if (state.finished) return;
+
+        if (pIndex >= paragraphs.length) {
+          state.finished = true;
+          cursor.remove();
+          if (revealBtn) revealBtn.classList.add('hidden');
+          return;
+        }
+
+        const text = paragraphs[pIndex];
+        if (charIndex < text.length) {
+          cursor.insertAdjacentText('beforebegin', text.charAt(charIndex));
+          charIndex++;
+          state.timer = setTimeout(typeNextChar, 24);
+        } else {
+          pIndex++;
+          charIndex = 0;
+          if (pIndex < paragraphs.length) {
+            currentP = document.createElement('p');
+            container.appendChild(currentP);
+            currentP.appendChild(cursor);
+            state.timer = setTimeout(typeNextChar, 320);
+          } else {
+            state.finished = true;
+            cursor.remove();
+            if (revealBtn) revealBtn.classList.add('hidden');
+          }
+        }
+      }
+
+      typeNextChar();
+    }
+
+    function skipTypewriter(id) {
+      const state = typewriterState[id];
+      if (!state) return;
+
+      if (state.timer) clearTimeout(state.timer);
+      state.started = true;
+      state.finished = true;
+
+      const paragraphs = id === 1 ? letter1Paragraphs : letter2Paragraphs;
+      const container = document.getElementById(`letter-${id}-body`);
+      const revealBtn = document.getElementById(`reveal-letter-${id}-btn`);
+
+      if (container) {
+        container.innerHTML = '';
+        paragraphs.forEach((text) => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          container.appendChild(p);
+        });
+      }
+      if (revealBtn) revealBtn.classList.add('hidden');
+    }
+
+    /* -----------------------------------------
+       6. SECCIÓN 3: TOCADISCOS DE VINILO + SPOTIFY API
+       ----------------------------------------- */
+    function setVinylVisualState(playing) {
+      isVinylPlaying = playing;
+      const disc = document.getElementById('vinyl-disc');
+      const tonearm = document.getElementById('tonearm');
+      const icon = document.getElementById('vinyl-btn-icon');
+      const text = document.getElementById('vinyl-btn-text');
+
+      if (disc) disc.classList.toggle('spinning', isVinylPlaying);
+      if (tonearm) tonearm.classList.toggle('engaged', isVinylPlaying);
+      if (icon) icon.textContent = isVinylPlaying ? '❚❚' : '▶';
+      if (text) text.textContent = isVinylPlaying ? 'Pausar vinilo' : 'Girar el vinilo';
+    }
+
+    function toggleVinyl() {
+      const nextState = !isVinylPlaying;
+      setVinylVisualState(nextState);
+
+      if (nextState) {
+        // Pausar música de fondo sutil mientras suena "Friends" de BTS
+        pauseBgMusicForMedia();
+      } else {
+        resumeBgMusicAfterMedia();
+      }
+
+      // Reproducir o pausar la canción oficial en Spotify
+      if (spotifyController && spotifyReady) {
+        try {
+          if (nextState) {
+            spotifyController.play();
+          } else {
+            spotifyController.pause();
+          }
+        } catch (err) {
+          try { spotifyController.togglePlay(); } catch (e) {}
+        }
+      }
+    }
+
+    // Inicializar Spotify IFrame API para sincronizar el vinilo con la canción
+    window.onSpotifyIframeApiReady = (IFrameAPI) => {
+      const element = document.getElementById('spotify-embed-container');
+      if (!element) return;
+
+      const options = {
+        uri: SPOTIFY_TRACK_URI,
+        width: '100%',
+        height: 152,
+        theme: '0'
+      };
+
+      const callback = (EmbedController) => {
+        spotifyController = EmbedController;
+        spotifyReady = true;
+
+        // Sincronizar automáticamente si Fer presiona Play/Pause directo en el reproductor de Spotify
+        EmbedController.addListener('playback_update', (e) => {
+          if (!e || !e.data) return;
+          const isNowPlaying = !e.data.isPaused;
+          if (isNowPlaying !== isVinylPlaying) {
+            setVinylVisualState(isNowPlaying);
+          }
+          if (isNowPlaying) {
+            pauseBgMusicForMedia();
+          } else {
+            resumeBgMusicAfterMedia();
+          }
+        });
+      };
+
+      IFrameAPI.createController(element, options, callback);
+    };
+
+    // Respaldo automático por si la API de Spotify tarda o está bloqueada
+    function ensureSpotifyFallback() {
+      setTimeout(() => {
+        if (!spotifyReady) {
+          const container = document.getElementById('spotify-embed-container');
+          if (container && !container.querySelector('iframe')) {
+            container.innerHTML = `
+              <iframe
+                style="border-radius:12px"
+                src="https://open.spotify.com/embed/track/5RjUtRlDonw3TBgGGMLC5b?utm_source=generator&theme=0"
+                width="100%"
+                height="152"
+                frameBorder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="Friends de BTS en Spotify">
+              </iframe>
+            `;
+          }
+        }
+      }, 4000);
+    }
+
+    /* -----------------------------------------
+       7. SECCIÓN 6: COLLAGE ÁRBOL + LIGHTBOX
+       ----------------------------------------- */
+    function buildScrapbook() {
+      const treeContainer = document.getElementById('scrapbook-tree');
+      if (!treeContainer) return;
+
+      treeContainer.innerHTML = '';
+      const rowSizes = [1, 2, 3, 4];
+      let itemIndex = 0;
+
+      rowSizes.forEach((count) => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'tree-row';
+
+        for (let i = 0; i < count && itemIndex < memoriesData.length; i++) {
+          const item = memoriesData[itemIndex];
+          const idx = itemIndex;
+
+          const card = document.createElement('div');
+          card.className = 'polaroid-card w-44 sm:w-48 md:w-52 shrink-0';
+          card.style.setProperty('--rot', item.rot || '0deg');
+          card.onclick = () => openLightbox(idx);
+
+          const mediaHtml =
+            item.type === 'video'
+              ? `
+                <div class="relative w-full aspect-square overflow-hidden bg-black rounded-sm">
+                  <span class="video-badge">● Video</span>
+                  <video
+                    src="${item.src}"
+                    poster="${item.poster || ''}"
+                    muted
+                    playsinline
+                    preload="metadata"
+                    class="w-full h-full object-cover"
+                  ></video>
+                  <div class="video-play-overlay">
+                    <div class="video-play-btn" aria-hidden="true">
+                      <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                  </div>
+                </div>
+              `
+              : `
+                <div class="w-full aspect-square overflow-hidden bg-wine/10 rounded-sm">
+                  <img
+                    src="${item.src}"
+                    onerror="this.src='https://placehold.co/400x400/580D1C/F5EBDD?text=Recuerdo'"
+                    alt="${item.caption}"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              `;
+
+          card.innerHTML = `
+            <div class="washi-tape ${item.tape || 'tape-gold'}" style="--tape-rot: ${item.tapeRot || '-2deg'};"></div>
+            ${mediaHtml}
+            <div class="mt-2.5 text-center px-1">
+              <p class="font-hand text-xl text-wine leading-tight">${item.caption}</p>
+              <p class="font-serif italic text-xs text-crimson/75 mt-0.5">${item.date}</p>
+            </div>
+          `;
+
+          rowEl.appendChild(card);
+          itemIndex++;
+        }
+
+        treeContainer.appendChild(rowEl);
+      });
+    }
+
+    function revealPolaroidsSequentially() {
+      const cards = document.querySelectorAll('#scrapbook-tree .polaroid-card');
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add('revealed');
+        }, index * 110);
+      });
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      renderLightboxMedia();
+
+      const modal = document.getElementById('lightbox-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function renderLightboxMedia() {
+      const item = memoriesData[currentLightboxIndex];
+      if (!item) return;
+
+      const imgEl = document.getElementById('lightbox-img');
+      const vidEl = document.getElementById('lightbox-video');
+      const capEl = document.getElementById('lightbox-caption');
+      const dateEl = document.getElementById('lightbox-date');
+
+      if (vidEl) {
+        vidEl.pause();
+        vidEl.removeAttribute('src');
+        vidEl.load();
+      }
+
+      if (item.type === 'video') {
+        pauseBgMusicForMedia();
+        if (imgEl) imgEl.classList.add('hidden');
+        if (vidEl) {
+          vidEl.src = item.src;
+          if (item.poster) vidEl.poster = item.poster;
+          vidEl.classList.remove('hidden');
+          vidEl.play().catch(() => {});
+        }
+      } else {
+        if (vidEl) vidEl.classList.add('hidden');
+        if (imgEl) {
+          imgEl.src = item.src;
+          imgEl.alt = item.caption;
+          imgEl.classList.remove('hidden');
+        }
+      }
+
+      if (capEl) capEl.textContent = item.caption;
+      if (dateEl) dateEl.textContent = item.date;
+    }
+
+    function navigateLightbox(direction) {
+      currentLightboxIndex = (currentLightboxIndex + direction + memoriesData.length) % memoriesData.length;
+      renderLightboxMedia();
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      const vidEl = document.getElementById('lightbox-video');
+      if (vidEl) {
+        vidEl.pause();
+        vidEl.currentTime = 0;
+      }
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      resumeBgMusicAfterMedia();
+    }
+
+    /* -----------------------------------------
+       8. SECCIÓN 8: ABRAZO FINAL Y REPLAY
+       ----------------------------------------- */
+    function triggerWarmHug() {
+      const btn = document.getElementById('hug-btn');
+      const keepsake = document.getElementById('hug-keepsake');
+
+      if (btn) {
+        const rect = btn.getBoundingClientRect();
+        spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+      }
+
+      const hearts = ['🤍', '✨', '🎄', '💛', '💜'];
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('span');
+          heart.className = 'floating-heart';
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = `${15 + Math.random() * 70}vw`;
+          heart.style.bottom = `${10 + Math.random() * 25}vh`;
+          heart.style.fontSize = `${18 + Math.random() * 18}px`;
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 2450);
+        }, i * 85);
+      }
+
+      if (keepsake) {
+        keepsake.classList.remove('hidden');
+        keepsake.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function replayStory() {
+      // Reiniciar estado del sobre
+      envelopeOpened = false;
+      const stage = document.getElementById('envelope-stage');
+      const envelope = document.getElementById('hero-envelope');
+      if (stage) stage.classList.remove('zooming');
+      if (envelope) envelope.classList.remove('seal-broken', 'open');
+
+      // Reiniciar cartas
+      [1, 2].forEach((id) => {
+        if (typewriterState[id].timer) clearTimeout(typewriterState[id].timer);
+        typewriterState[id].started = false;
+        typewriterState[id].finished = false;
+        const btn = document.getElementById(`reveal-letter-${id}-btn`);
+        if (btn) btn.classList.remove('hidden');
+      });
+
+      // Ocultar mensaje de abrazo
+      const keepsake = document.getElementById('hug-keepsake');
+      if (keepsake) keepsake.classList.add('hidden');
+
+      goToSection(1);
+    }
+
+    /* -----------------------------------------
+       9. ANIMACIÓN DE NIEVE EN CANVAS
+       ----------------------------------------- */
+    function initSnowCanvas() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const flakes = [];
+      const flakeCount = Math.min(75, Math.floor(width / 16));
+
+      for (let i = 0; i < flakeCount; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.2 + Math.random() * 2.8,
+          speedY: 0.45 + Math.random() * 1.1,
+          drift: (Math.random() - 0.5) * 0.6,
+          opacity: 0.25 + Math.random() * 0.55
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function animateSnow() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 235, 221, ${f.opacity})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.drift + Math.sin(f.y * 0.01) * 0.35;
+
+          if (f.y > height + 5) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 5) f.x = -5;
+          if (f.x < -5) f.x = width + 5;
+        }
+        requestAnimationFrame(animateSnow);
+      }
+
+      animateSnow();
+    }
+
+    /* -----------------------------------------
+       10. INICIALIZACIÓN Y ATAJOS DE TECLADO
+       ----------------------------------------- */
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      }
+    });
+
+    window.onload = function () {
+      buildScrapbook();
+      initSnowCanvas();
+      ensureSpotifyFallback();
+
+      // Pausar la música de fondo si Fer reproduce el video vertical de la Sección 7
+      const verticalVideo = document.getElementById('vertical-surprise-video');
+      if (verticalVideo) {
+        verticalVideo.addEventListener('play', () => pauseBgMusicForMedia());
+        verticalVideo.addEventListener('pause', () => resumeBgMusicAfterMedia());
+        verticalVideo.addEventListener('ended', () => resumeBgMusicAfterMedia());
+      }
+    };
+  </script>
+
+  <!-- API oficial de Spotify Embed para controlar Play/Pause desde el vinilo -->
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>
